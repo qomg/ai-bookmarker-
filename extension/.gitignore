@@ -1,0 +1,39 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Extensions may have local storage or data files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.backup
+*.bak
+
+# Icon source files (keep only the compiled icons)
+*.ai
+*.psd
+*.svg
+*.sketch

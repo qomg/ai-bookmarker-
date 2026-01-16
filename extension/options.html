@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Bookmark Organizer - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>AI Bookmark Organizer Settings</h1>
+      <p class="subtitle">Configure your AI-powered bookmark management preferences</p>
+    </header>
+
+    <main class="main">
+      <!-- API Configuration -->
+      <section class="section">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          API Configuration
+        </h2>
+        <div class="form-group">
+          <label for="apiBaseUrl">Backend API URL</label>
+          <input type="text" id="apiBaseUrl" placeholder="http://localhost:3000/api" />
+          <small class="help-text">URL of the backend server (default: http://localhost:3000/api)</small>
+        </div>
+        <div class="form-group">
+          <label for="apiKey">Deepseek API Key</label>
+          <input type="password" id="apiKey" placeholder="Enter your Deepseek API key" />
+          <small class="help-text">Your Deepseek API key for AI processing</small>
+        </div>
+        <button id="testConnectionBtn" class="btn btn-secondary">Test Connection</button>
+        <div id="connectionStatus" class="status"></div>
+      </section>
+
+      <!-- Archive Settings -->
+      <section class="section">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+            <rect x="1" y="3" width="22" height="5"></rect>
+            <line x1="10" y1="12" x2="14" y2="12"></line>
+          </svg>
+          Archive Settings
+        </h2>
+        <div class="form-group">
+          <label for="archiveThreshold">Archive Threshold (days)</label>
+          <input type="number" id="archiveThreshold" min="30" max="365" value="180" />
+          <small class="help-text">Number of days without access before a bookmark is archived</small>
+        </div>
+        <div class="form-group checkbox">
+          <input type="checkbox" id="autoArchive" />
+          <label for="autoArchive">Auto-archive bookmarks</label>
+        </div>
+        <small class="help-text">Automatically move old bookmarks to archive folder</small>
+      </section>
+
+      <!-- AI Settings -->
+      <section class="section">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+            <path d="M12 12 2.1 12.05"></path>
+            <path d="M12 12l8.9-3.9"></path>
+          </svg>
+          AI Settings
+        </h2>
+        <div class="form-group checkbox">
+          <input type="checkbox" id="autoCategorize" />
+          <label for="autoCategorize">Auto-categorize new bookmarks</label>
+        </div>
+        <small class="help-text">Automatically categorize bookmarks when they are added</small>
+        <div class="form-group">
+          <label for="categorizationModel">Categorization Model</label>
+          <select id="categorizationModel">
+            <option value="deepseek-chat">DeepSeek Chat</option>
+            <option value="deepseek-coder">DeepSeek Coder</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="temperature">AI Temperature</label>
+          <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.3" />
+          <span id="temperatureValue">0.3</span>
+          <small class="help-text">Lower values are more deterministic, higher values are more creative</small>
+        </div>
+      </section>
+
+      <!-- Display Settings -->
+      <section class="section">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          Display Settings
+        </h2>
+        <div class="form-group">
+          <label for="itemsPerPage">Items per page</label>
+          <input type="number" id="itemsPerPage" min="5" max="50" value="10" />
+          <small class="help-text">Number of bookmarks to display per page</small>
+        </div>
+        <div class="form-group checkbox">
+          <input type="checkbox" id="showFavicons" checked />
+          <label for="showFavicons">Show website favicons</label>
+        </div>
+        <div class="form-group checkbox">
+          <input type="checkbox" id="showDescriptions" checked />
+          <label for="showDescriptions">Show bookmark descriptions</label>
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="section">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Data Management
+        </h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalBookmarks">0</div>
+            <div class="stat-label">Total Bookmarks</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="categorizedBookmarks">0</div>
+            <div class="stat-label">Categorized</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="archivedBookmarks">0</div>
+            <div class="stat-label">Archived</div>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button id="exportBtn" class="btn btn-secondary">Export Bookmarks</button>
+          <button id="importBtn" class="btn btn-secondary">Import Bookmarks</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;" />
+          <button id="clearCacheBtn" class="btn btn-danger">Clear Cache</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button id="saveBtn" class="btn btn-primary">Save Settings</button>
+      <button id="resetBtn" class="btn btn-secondary">Reset to Defaults</button>
+    </footer>
+
+    <div id="toast" class="toast" style="display: none;"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
